@@ -28,8 +28,8 @@ export function prepareFaq(motionPreference) {
             const endHeight = summary.offsetHeight + (expanded ? content.offsetHeight : 0);
 
             animation = details.animate([
-                { height: `${startHeight}px` },
-                { height: `${endHeight}px` },
+                { height: `${startHeight}px`, overflow: 'hidden' },
+                { height: `${endHeight}px`, overflow: 'hidden' },
             ], {
                 duration: 280,
                 easing: 'cubic-bezier(.2, 0, 0, 1)',

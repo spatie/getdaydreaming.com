@@ -16,7 +16,7 @@ class HomepageTest extends TestCase
             ->assertSeeText('Daydreaming for Mac')
             ->assertSeeText('See your old wallpaper in a new light.')
             ->assertSeeText('One wallpaper. Two moods.')
-            ->assertSeeText('Photos, art, abstracts')
+            ->assertDontSeeText('Photos, art, abstracts')
             ->assertSeeText('Daydreaming works with more than photos.')
             ->assertDontSeeText('Coming in 0.0.2')
             ->assertDontSeeText('Available since 0.0.2')

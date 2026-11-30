@@ -96,7 +96,7 @@
                 @if($latestRelease)
                     <a class="nav-download" href="{{ route('download') }}" data-download-celebration>Download</a>
                 @else
-                    <button class="nav-download" type="button" disabled>Download soon</button>
+                    <span class="nav-soon">Coming soon</span>
                 @endif
             </nav>
         </header>
@@ -271,7 +271,7 @@
                         <p>Add your OpenAI API key to set up automatic wallpapers. Later, you can prepare a picture and prompt for a one-off creation in Codex.</p>
                     </li>
                     <li>
-                        <h3>Start Daydreaming</h3>
+                        <h3>Start daydreaming</h3>
                         <p>Use local weather or choose your own, then pick how often your wallpaper changes.</p>
                     </li>
                 </ol>
@@ -300,10 +300,7 @@
 
             <section class="appearance container section" aria-labelledby="appearance-title">
                 <div class="section-heading">
-                    <div>
-                        <span class="appearance-eyebrow">Photos, art, abstracts</span>
-                        <h2 id="appearance-title">One wallpaper. Two moods.</h2>
-                    </div>
+                    <h2 id="appearance-title">One wallpaper. Two moods.</h2>
                     <p>Daydreaming works with more than photos. Start with an abstract wallpaper or a piece of art, then describe how it should feel in Light and Dark Mode. When macOS switches appearance, your active wallpaper follows.</p>
                 </div>
                 <div class="appearance-comparison" role="group" aria-label="Illustrative Light and Dark appearance comparison of the same abstract wallpaper">
@@ -321,8 +318,8 @@
             <section class="makers container section" id="team" aria-labelledby="makers-title">
                 <div class="makers-copy">
                     <h2 id="makers-title">Meet the dreamer.</h2>
-                    <p>I'm Freek, a developer and partner at Spatie. I build tools for developers, write about what I learn, and make personal projects for the Mac and the web.</p>
-                    <p>Daydreaming is one of them. It keeps the wallpaper you chose and lets the light and weather around it change through the day.</p>
+                    <p>I’m Freek, a developer and partner at Spatie. I build tools for developers, write about what I learn, and make personal projects for the Mac and the web.</p>
+                    <p>Daydreaming is one of them. It keeps the wallpaper you chose and lets the light and weather around it change through&nbsp;the&nbsp;day.</p>
                     <p>I also made <a href="https://getcornered.app">Cornered</a>, a strategy board game for friends.</p>
                     <p>Daydreaming is free and postcardware. A postcard is entirely optional. <a href="{{ route('support') }}#postcardware">Here is where to send one.</a></p>
                 </div>
@@ -333,7 +330,9 @@
                         <p>Developer and partner at Spatie</p>
                         <a class="maker-spatie" href="https://spatie.be"><img src="{{ asset('spatie-logo.svg') }}" alt="Spatie" width="110" height="49" loading="lazy"></a>
                         <nav class="maker-links" aria-label="Freek's links">
-                            <a class="maker-blog-link" href="https://freek.dev" aria-label="Freek's blog">Blog</a>
+                            <a class="maker-icon-link" href="https://freek.dev" aria-label="Freek's blog">
+                                <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10"/></svg>
+                            </a>
                             <a class="maker-icon-link" href="https://x.com/freekmurze" aria-label="Freek on X">
                                 <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg>
                             </a>
@@ -352,13 +351,13 @@
                     </div>
                 </div>
                 <div class="maker-projects">
-                    <h3>More things I've made</h3>
+                    <h3>More things I’ve made</h3>
                     <ul class="maker-project-list">
                         <li><img class="maker-project-icon mailcoach-icon" src="{{ asset('mailcoach-favicon.svg') }}" alt="" width="28" height="28" loading="lazy"><div><a href="https://mailcoach.app">Mailcoach</a><span>Email marketing</span></div></li>
                         <li><img class="maker-project-icon" src="{{ asset('flare-icon.png') }}" alt="" width="28" height="28" loading="lazy"><div><a href="https://flareapp.io">Flare</a><span>Error tracking for PHP</span></div></li>
                         <li><img class="maker-project-icon" src="{{ asset('there-there-icon.png') }}" alt="" width="28" height="28" loading="lazy"><div><a href="https://there-there.app">There There</a><span>Helpdesk software</span></div></li>
                         <li><img class="maker-project-icon" src="{{ asset('ohdear-icon.png') }}" alt="" width="28" height="28" loading="lazy"><div><a href="https://ohdear.app">Oh Dear</a><span>Website monitoring</span></div></li>
-                        <li><img class="maker-project-icon" src="{{ asset('bloom-icon.png') }}" alt="" width="28" height="28" loading="lazy"><div><a href="https://runbloom.app">Bloom</a><span>A Mac app for coding agents</span></div></li>
+                        <li><span class="maker-project-icon bloom-tile"><img src="{{ asset('bloom-icon.png') }}" alt="" width="28" height="28" loading="lazy"></span><div><a href="https://runbloom.app">Bloom</a><span>A Mac app for coding agents</span></div></li>
                         <li><img class="maker-project-icon" src="{{ asset('wordstockt-icon.png') }}" alt="" width="28" height="28" loading="lazy"><div><a href="https://wordstockt.com">WordStockt</a><span>Multiplayer word game</span></div></li>
                     </ul>
                 </div>
@@ -385,7 +384,7 @@
                     <details>
                         <summary>Can I suggest a feature?<span aria-hidden="true">+</span></summary>
                         <div>
-                            <p>Yes. In Daydreaming, choose Help &gt; Submit a Prompt and tell us what you would like the app to do. Only the text you enter, your app version and build, and any optional credit name or reply email are sent. Your current wallpaper idea, pictures, logs and API key are not attached.</p>
+                            <p>Yes. In Daydreaming, choose Help › Ask for a feature… and tell us what you would like the app to do. Only the text you enter, your app version and build, and any optional credit name or reply email are sent. Your current wallpaper idea, pictures, logs and API key are not attached.</p>
                         </div>
                     </details>
                     <details>
@@ -435,14 +434,14 @@
                         <img src="{{ asset('daydreaming-icon.webp') }}" alt="" width="176" height="176" loading="lazy">
                     </div>
                     <div class="closing-cta-content">
-                        <h2 id="closing-cta-title">See your old wallpaper in a new light.</h2>
-                        <p>Give the picture you love a new light as the hours and weather change.</p>
+                        <h2 id="closing-cta-title">Let your wallpaper keep time.</h2>
+                        <p>The picture you love, shifting with the hours and the weather outside.</p>
                         @if($latestRelease)
                             <a class="download-button" href="{{ route('download') }}" data-download-celebration>Download Daydreaming</a>
                             <span class="download-note">Version {{ $latestRelease['version'] }} · macOS 26 or later</span>
                         @else
                             <button class="download-button" type="button" disabled>Download soon</button>
-                            <span class="download-note">For macOS 26 or later. Free.</span>
+                            <span class="download-note">Free for macOS 26+.</span>
                         @endif
                     </div>
                 </div>

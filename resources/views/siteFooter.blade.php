@@ -12,8 +12,8 @@
             </nav>
         </div>
         <nav class="footer-page-links" aria-label="Site pages">
-            <a href="{{ route('changelog') }}">Changelog</a>
             <a href="{{ route('support') }}">Support</a>
+            <a href="{{ route('changelog') }}">Changelog</a>
             <a href="{{ route('privacy') }}">Privacy</a>
             <a href="{{ route('credits') }}">Credits</a>
         </nav>
