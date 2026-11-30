@@ -11,10 +11,13 @@
         <p class="page-updated">Last updated 7 October 2026</p>
 
         <nav class="page-topics" aria-label="Privacy topics">
-            <a href="#pictures">Pictures and key</a>
+            <a href="#pictures">Your pictures and key</a>
+            <a href="#weather">Weather</a>
+            <a href="#feature-requests">Feature requests</a>
             <a href="#statistics">Installation statistics</a>
-            <a href="#retention">Data retention</a>
-            <a href="#contact">Contact</a>
+            <a href="#retention">How long we keep reports</a>
+            <a href="#admin-access">Admin access</a>
+            <a href="#contact">Updates and contact</a>
         </nav>
 
         <article id="pictures">
@@ -23,14 +26,14 @@
             <p>Create in Codex saves a PNG copy of your picture and your instructions in a local folder you choose, then opens a prepared chat in the Codex desktop app. You review and send that chat yourself. This website does not receive your pictures, instructions, connected text or keys through wallpaper creation.</p>
         </article>
 
-        <article>
+        <article id="weather">
             <h2>Weather</h2>
             <p>Automatic weather uses your location with permission to request conditions from Apple Weather. If Apple Weather is unavailable, Daydreaming sends coordinates rounded to two decimal places to MET Norway. You can choose a fixed weather condition instead.</p>
         </article>
 
-        <article>
+        <article id="feature-requests">
             <h2>Feature requests</h2>
-            <p>Help &gt; Submit a Prompt sends the feature request you type, your app version and build, and an optional name for public credit or email for a private reply. It does not automatically include your current wallpaper idea, pictures, logs, API key or installation token. If you include private details in the text yourself, we will receive them.</p>
+            <p>Help › Ask for a feature… sends the feature request you type, your app version and build, and an optional name for public credit or email for a private reply. It does not automatically include your current wallpaper idea, pictures, logs, API key or installation token. If you include private details in the text yourself, we will receive them.</p>
             <p>We store the submitted text and fields with a random submission ID and reference so retries do not create duplicates. We keep requests to review and act on them. The submission database does not store your connection address; a temporary hash of it is kept in the rate-limit cache for up to an hour. To request deletion, email us with your reference.</p>
         </article>
 
@@ -45,7 +48,7 @@
             <p>Individual installation reports are deleted after 90 days. An installation’s latest version and activity summary is deleted after a year without a report.</p>
         </article>
 
-        <article>
+        <article id="admin-access">
             <h2>Admin access</h2>
             <p>Google sign-in for the private admin area is limited to approved Spatie staff. We store an admin’s email address and Google account ID to keep access tied to that account. We do not store Google access or refresh tokens.</p>
         </article>

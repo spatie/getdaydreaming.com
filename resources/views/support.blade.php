@@ -11,7 +11,7 @@
 
         <article class="support-contact">
             <h2>Email us</h2>
-            <p><a class="contact-link" href="mailto:support@spatie.be?subject=Daydreaming%20support">support@spatie.be <span aria-hidden="true">↗</span></a></p>
+            <p><a class="contact-link" href="mailto:support@spatie.be?subject=Daydreaming%20support">support@spatie.be</a></p>
             <p>If something broke, include:</p>
             <ul class="support-checklist">
                 <li>What you expected and what happened</li>
@@ -23,7 +23,7 @@
 
         <article>
             <h2>Suggest a feature</h2>
-            <p>In the app, choose Help &gt; Submit a Prompt. Tell us what you would like Daydreaming to do. You can add a name for public credit and an email address if you want a private reply. The app sends only what you enter in that form, plus its version and build. It does not attach your current wallpaper idea, pictures, logs or API key.</p>
+            <p>In the app, choose Help › Ask for a feature… and tell us what you would like Daydreaming to do. You can add a name for public credit and an email address if you want a private reply. The app sends only what you enter in that form, plus its version and build. It does not attach your current wallpaper idea, pictures, logs or API key.</p>
         </article>
 
         <article>

@@ -12,14 +12,13 @@
         @forelse($releases as $release)
             <article class="changelog-entry" id="version-{{ str_replace('.', '-', $release['version']) }}-{{ $release['build'] }}">
                 <div class="changelog-meta">
-                    <strong>Version {{ $release['version'] }}</strong>
                     @if($release['publishedAt'])
                         <time datetime="{{ $release['publishedAt']->toDateString() }}">{{ $release['publishedAt']->format('j F Y') }}</time>
                     @endif
                 </div>
-                <h2>{{ $release['title'] }}</h2>
+                <h2>{{ $release['version'] }}</h2>
                 @if($release['notes'])
-                    <p class="changelog-notes">{{ $release['notes'] }}</p>
+                    <div class="changelog-notes">{!! $release['notesHtml'] !!}</div>
                 @endif
             </article>
         @empty

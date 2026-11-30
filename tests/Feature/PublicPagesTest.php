@@ -20,14 +20,14 @@ class PublicPagesTest extends TestCase
             ->assertSee('href="https://github.com/spatie/daydreaming-app"', false)
             ->assertSee('aria-label="Daydreaming on GitHub" title="Daydreaming on GitHub"', false)
             ->assertDontSee('<span>GitHub</span>', false)
-            ->assertSeeText('Download soon')
+            ->assertSeeText('Coming soon')
             ->assertDontSee('href="'.route('download').'"', false);
 
         $this->get(route('support'))
             ->assertOk()
             ->assertHeaderMissing('Set-Cookie')
             ->assertSeeText('support@spatie.be')
-            ->assertSeeText('Submit a Prompt')
+            ->assertSeeText('Ask for a feature…')
             ->assertSeeText('Kruikstraat 22, Box 12')
             ->assertSee('https://spatie.be/open-source/postcards')
             ->assertSee('href="'.route('privacy').'"', false);
@@ -61,8 +61,23 @@ class PublicPagesTest extends TestCase
       <pubDate>Tue, 06 Oct 2026 18:00:00 +0000</pubDate>
       <sparkle:version>3</sparkle:version>
       <sparkle:shortVersionString>0.1.0</sparkle:shortVersionString>
-      <description><![CDATA[<p>First public release.</p><script>alert('bad')</script>]]></description>
+      <description><![CDATA[# Daydreaming 0.1.0
+
+First public release.
+
+- Keeps saved wallpapers.
+- Fixes [unsafe links](javascript:alert%281%29).
+
+<script>alert('bad')</script>
+&lt;img src=x onerror=alert(1)&gt;]]></description>
       <enclosure url="https://getdaydreaming.com/releases/Daydreaming-0.1.0-3.dmg" />
+    </item>
+    <item>
+      <title>Daydreaming 0.0.9</title>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.0.9</sparkle:shortVersionString>
+      <description><![CDATA[<p>Earlier release.</p><ul><li>Restores saved pictures.</li><li>Keeps your chosen location.</li></ul>]]></description>
+      <enclosure url="https://getdaydreaming.com/releases/Daydreaming-0.0.9-2.dmg" />
     </item>
   </channel>
 </rss>
@@ -70,8 +85,19 @@ XML);
 
         $this->get(route('changelog'))
             ->assertOk()
-            ->assertSeeText('Version 0.1.0')
+            ->assertSee('<h2>0.1.0</h2>', false)
+            ->assertDontSeeText('Version 0.1.0')
+            ->assertDontSeeText('# Daydreaming 0.1.0')
             ->assertSeeText('First public release.')
+            ->assertSee('<li>Keeps saved wallpapers.</li>', false)
+            ->assertSeeText('Earlier release.')
+            ->assertSeeInOrder([
+                '<h2>0.0.9</h2>',
+                '<li>', 'Restores saved pictures.', '</li>',
+                '<li>', 'Keeps your chosen location.', '</li>',
+            ], false)
+            ->assertDontSee('javascript:', false)
+            ->assertDontSee('<img src=x', false)
             ->assertDontSee('<script>', false);
 
         $this->get(route('home'))

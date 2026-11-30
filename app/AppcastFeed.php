@@ -84,7 +84,8 @@ class AppcastFeed
                 continue;
             }
 
-            $rawNotes = preg_replace('/<\/(?:p|li|h[1-6])>/i', "\n", (string) $item->description);
+            $rawNotes = preg_replace('/<li\b[^>]*>/i', "\n- ", (string) $item->description);
+            $rawNotes = preg_replace('/<\/(?:p|li|h[1-6])>/i', "\n", $rawNotes);
             $notes = trim(html_entity_decode(strip_tags($rawNotes ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
             $publishedAt = strtotime((string) $item->pubDate);
 
